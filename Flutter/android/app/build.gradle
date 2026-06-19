@@ -1,0 +1,82 @@
+// android/app/build.gradle
+// ══════════════════════════════════════════════════════
+// Add the 3 marked sections below to YOUR existing file.
+// Do NOT replace the whole file — only add what's marked.
+// ══════════════════════════════════════════════════════
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterRoot = localProperties.getProperty('flutter.sdk')
+if (flutterRoot == null) {
+    throw new GradleException("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) { flutterVersionCode = '1' }
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) { flutterVersionName = '1.0' }
+
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
+apply plugin: 'com.google.gms.google-services'
+
+android {
+    namespace "com.example.appointment2"   // ← keep YOUR existing namespace
+
+    compileSdkVersion 35                   // ← must be 35 (flutter_local_notifications requires it)
+
+    compileOptions {
+        // ══════════════════════════════════════════════
+        // ← ADD 1: enable core library desugaring
+        coreLibraryDesugaringEnabled true
+        // ══════════════════════════════════════════════
+
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_17.toString()
+    }
+
+    defaultConfig {
+        applicationId "com.example.appointment2"   // ← keep YOUR existing applicationId
+        minSdkVersion 21
+        targetSdkVersion 35
+
+        // ══════════════════════════════════════════════
+        // ← ADD 2: required for desugaring
+        multiDexEnabled true
+        // ══════════════════════════════════════════════
+
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+
+    // ══════════════════════════════════════════════════
+    // ← ADD 3: the desugar library itself
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+    // ══════════════════════════════════════════════════
+}

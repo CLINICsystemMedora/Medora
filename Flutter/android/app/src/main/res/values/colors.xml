@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- android/app/src/main/res/values/colors.xml -->
+<resources>
+    <!-- Teal colour shown behind the notification icon on Android -->
+    <color name="notification_color">#0A6E6E</color>
+</resources>
